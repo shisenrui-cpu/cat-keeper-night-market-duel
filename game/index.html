@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>猫掌柜的夜市牌局 · Cat Keeper's Night Market Duel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage" aria-label="猫掌柜的夜市牌局 card game">
+  <div id="sky"></div>
+  <div id="stalls"></div>
+  <div id="lanterns"></div>
+
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-title">猫掌柜的夜市牌局</div>
+      <div id="brand-sub">CAT KEEPER'S NIGHT MARKET DUEL</div>
+    </div>
+    <div class="hud-box" id="stones-box">
+      <div class="hud-label">灵石 SPIRIT STONES</div>
+      <div id="stones-row"><span id="stones-num">0</span><span id="stones-goal">/ 30</span></div>
+      <div id="stones-bar"><div id="stones-fill"></div></div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">连击 STREAK</div>
+      <div id="streak-num">×0</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">命 HEARTS</div>
+      <div id="hearts">♥♥♥</div>
+    </div>
+    <div class="hud-box">
+      <div class="hud-label">回合 ROUND</div>
+      <div id="round-num">1 / 12</div>
+    </div>
+    <button id="sound-btn" title="Sound on/off">♪</button>
+  </header>
+
+  <section id="cat-zone">
+    <div id="cat-art"></div>
+    <div id="cat-bubble">喵~ 今晚的灵石，归我啦！</div>
+    <div id="cat-name">猫掌柜 · THE CAT KEEPER</div>
+  </section>
+
+  <section id="cat-hand" aria-label="Cat keeper's hand"></section>
+
+  <section id="trick">
+    <div class="trick-slot" id="cat-slot">
+      <div class="slot-label">猫掌柜 CAT</div>
+      <div class="slot-card" id="cat-card"></div>
+    </div>
+    <div id="versus">对<br>决</div>
+    <div class="trick-slot" id="you-slot">
+      <div class="slot-label">你 YOU</div>
+      <div class="slot-card" id="you-card"></div>
+    </div>
+    <div id="aura-hint"></div>
+    <div id="float-layer"></div>
+  </section>
+
+  <aside id="cycle-panel">
+    <div id="cycle-title">五行相克<br><span>ELEMENT CYCLE</span></div>
+    <div id="cycle-art"></div>
+    <div id="cycle-note">克制胜 +1 灵石<br>同属性比点数</div>
+  </aside>
+
+  <div id="message">看猫掌柜的气息，选一张克制它的牌！</div>
+
+  <section id="hand" aria-label="Your hand"></section>
+
+  <div id="controls">
+    <button id="swap-btn">换牌 SWAP ×1</button>
+    <button id="restart-btn">重开 RESTART</button>
+    <span id="keys-hint">点选手牌出牌 · 键盘 1–5 出牌 · ←→ 选择 · Enter 确认</span>
+  </div>
+
+  <div id="overlay"></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
