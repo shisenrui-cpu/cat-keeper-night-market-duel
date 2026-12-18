@@ -75,8 +75,9 @@ function nextTrick() {
   state.playedCard = null;
   state.catCard = chooseCatCard(state, rng);
   const aura = ELEMENTS[state.catCard.element];
-  say(catLine(state.streak >= 2 ? 'streak' : 'aura', rng, aura.hanzi));
-  message(`${aura.hanzi}行气息——选克制牌对决！集满 ${TARGET_STONES} 灵石获胜`);
+  const auraName = aura.name.charAt(0) + aura.name.slice(1).toLowerCase();
+  say(catLine(state.streak >= 2 ? 'streak' : 'aura', rng, auraName));
+  message(`${auraName} aura — play the element that beats it! First to ${TARGET_STONES} spirit stones wins`);
   renderAll();
   state.justDealt = false;
 }
@@ -92,7 +93,8 @@ function playCardAt(index) {
     state.peeked = true;
     playCardSound('peek');
     say(catLine('peek', rng));
-    message(`窥见 ${ELEMENTS[state.catCard.element].hanzi}行 ${state.catCard.value} 点，选牌克制它！`);
+    const seen = ELEMENTS[state.catCard.element].name;
+    message(`Peeked: the cat holds ${seen.charAt(0) + seen.slice(1).toLowerCase()} ${state.catCard.value} — counter it!`);
     refillHands();
     renderAll();
     return;
@@ -130,9 +132,9 @@ function settleTrick(result, card) {
     state.lastWinElement = result.played.element;
     setCatExcited(false);
     say(catLine(card.special === 'wild' ? 'wild' : 'playerWin', rng));
-    message(`${state.resultText} +${pay} 灵石${chain ? '（连环！）' : ''}`);
-    floatText(`+${pay} 灵石`, chain || state.streak >= 3 ? 'combo' : '');
-    if (state.streak >= 2) setTimeout(() => floatText(`连击 ×${state.streak}！`, 'combo'), 320);
+    message(`${state.resultText} +${pay} spirit stones${chain ? ' (chain bonus!)' : ''}`);
+    floatText(`+${pay} STONES`, chain || state.streak >= 3 ? 'combo' : '');
+    if (state.streak >= 2) setTimeout(() => floatText(`STREAK ×${state.streak}!`, 'combo'), 320);
     playWinSound(state.streak);
   } else if (result.outcome === 'lose') {
     state.hearts -= 1;
@@ -140,14 +142,14 @@ function settleTrick(result, card) {
     state.lastWinElement = null;
     setCatExcited(true);
     say(catLine('catWin', rng));
-    message(`${state.resultText} 扣 1 颗心`);
+    message(`${state.resultText} You lose 1 heart.`);
     floatText('−1 ♥', 'bad');
     playLoseSound();
   } else {
     state.streak = 0;
     say(catLine('draw', rng));
     message(state.resultText);
-    floatText('平局', 'combo');
+    floatText('DRAW', 'combo');
     playDrawSound();
   }
   const spent = state.catHand.indexOf(state.catCard);
@@ -168,7 +170,7 @@ function swapSelected() {
   state.swapsLeft -= 1;
   state.hand.splice(state.selected, 1);
   refillHands();
-  message('换了一张新牌，重新看看手牌！');
+  message('Swapped in a fresh card — check your hand!');
   renderAll();
 }
 

@@ -23,7 +23,7 @@ export function resolveTrick(playerCard, catCard) {
 }
 
 // Stones for a won trick: base 3, +1 for a counter win, streak bonus up to +3,
-// +2 for a 连环 chain (winning again with the same element as last trick).
+// +2 for a chain (winning again with the same element as last trick).
 export function trickPayout(result, streakBefore, lastWinElement) {
   if (result.outcome !== 'win') return 0;
   let pay = 3;
@@ -49,18 +49,28 @@ export function gameOver(state) {
 
 // The red-seal grade stamped on the result screen.
 export function gradeFor(state, won) {
-  if (!won) return { grade: '败', label: '再来一局' };
-  if (state.stones >= 34 && state.hearts === START_HEARTS) return { grade: 'S', label: '夜市传说' };
-  if (state.stones >= TARGET_STONES) return { grade: 'A', label: '灵石满袋' };
-  return { grade: 'B', label: '险胜收摊' };
+  if (!won) return { grade: '✗', label: 'TRY AGAIN' };
+  if (state.stones >= 34 && state.hearts === START_HEARTS) return { grade: 'S', label: 'LEGEND' };
+  if (state.stones >= TARGET_STONES) return { grade: 'A', label: 'FULL POCKETS' };
+  return { grade: 'B', label: 'NARROW WIN' };
 }
+
+const titleCase = (name) => name.charAt(0) + name.slice(1).toLowerCase();
 
 export function explainTrick(result, catCard) {
   const p = ELEMENTS[result.played.element];
   const c = ELEMENTS[catCard.element];
-  if (result.outcome === 'win' && result.byCounter) return `${p.hanzi}克${c.hanzi}，克制获胜！`;
-  if (result.outcome === 'lose' && result.byCounter) return `${c.hanzi}克${p.hanzi}，被猫掌柜克制了…`;
-  if (result.outcome === 'win') return `同为${p.hanzi}行，${result.played.value} 点压过 ${catCard.value} 点！`;
-  if (result.outcome === 'lose') return `同为${p.hanzi}行，${result.played.value} 点不敌 ${catCard.value} 点…`;
-  return `同为${p.hanzi}行 ${result.played.value} 点，平局！`;
+  if (result.outcome === 'win' && result.byCounter) {
+    return `${titleCase(p.name)} beats ${titleCase(c.name)} — counter win!`;
+  }
+  if (result.outcome === 'lose' && result.byCounter) {
+    return `${titleCase(c.name)} beats ${titleCase(p.name)} — the Cat Keeper counters you…`;
+  }
+  if (result.outcome === 'win') {
+    return `Both ${titleCase(p.name)}: your ${result.played.value} beats its ${catCard.value}!`;
+  }
+  if (result.outcome === 'lose') {
+    return `Both ${titleCase(p.name)}: your ${result.played.value} loses to its ${catCard.value}…`;
+  }
+  return `Both ${titleCase(p.name)} ${result.played.value} — a draw!`;
 }

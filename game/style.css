@@ -33,10 +33,10 @@ body {
 }
 #brand { margin-right: auto; }
 #brand-title {
-  font-size: 37px; font-weight: 900; letter-spacing: 3px; line-height: 1.05;
+  font-size: 24.5px; font-weight: 900; letter-spacing: 1px; line-height: 1.12; white-space: nowrap;
   color: #ffd98a; text-shadow: 0 2px 0 #8a3b12, 0 0 22px rgba(255,170,60,.55);
 }
-#brand-sub { font-size: 12.5px; letter-spacing: 3.4px; color: #ffb3c8; margin-top: 3px; font-family: Georgia, serif; }
+#brand-sub { font-size: 12px; letter-spacing: 2px; color: #ffb3c8; margin-top: 4px; font-family: Georgia, serif; white-space: nowrap; }
 .hud-box {
   min-width: 108px; text-align: center; padding: 7px 12px 8px; border-radius: 12px;
   background: rgba(38,16,66,.82); border: 1.5px solid rgba(255,200,110,.5);
@@ -146,7 +146,7 @@ body {
 #cycle-title { font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #ffd98a; line-height: 1.25; }
 #cycle-title span { font-size: 10.5px; letter-spacing: 2.4px; color: #ffb3c8; font-family: Georgia, serif; }
 #cycle-art { width: 168px; height: 168px; margin: 4px auto 2px; }
-#cycle-note { font-size: 14.5px; line-height: 1.5; color: #ffe9c4; }
+#cycle-note { font-size: 13px; line-height: 1.55; color: #ffe9c4; }
 
 /* ---------- Cards ---------- */
 .card {
@@ -240,7 +240,7 @@ body {
   border: 2.5px solid #ffd98a; box-shadow: 0 26px 70px rgba(0,0,0,.75), inset 0 0 46px rgba(255,150,50,.12);
 }
 .panel .big-title {
-  font-size: 66px; font-weight: 900; letter-spacing: 6px; line-height: 1.12; color: #ffd98a;
+  font-size: 54px; font-weight: 900; letter-spacing: 1.5px; line-height: 1.14; color: #ffd98a;
   text-shadow: 0 3px 0 #8a3b12, 0 0 34px rgba(255,170,60,.6);
 }
 .panel .en-title { font-family: Georgia, serif; font-size: 17px; letter-spacing: 4.5px; color: #ffb3c8; margin-top: 7px; }

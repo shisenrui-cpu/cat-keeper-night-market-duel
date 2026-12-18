@@ -87,7 +87,7 @@ export function lanternsHtml() {
     </div>`).join('');
 }
 
-// The five-element counter wheel: arrows run 金→木→土→水→火→金.
+// The five-element counter wheel: arrows run Metal→Wood→Earth→Water→Fire→Metal.
 export function cycleWheelSvg(highlight = null) {
   const order = ['metal', 'wood', 'earth', 'water', 'fire'];
   const cx = 84, cy = 84, r = 58;
@@ -111,15 +111,17 @@ export function cycleWheelSvg(highlight = null) {
     return `<g>
       <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hot ? 24 : 20}" fill="${e.main}"
         stroke="${hot ? '#ffffff' : e.edge}" stroke-width="${hot ? 4 : 2.5}"/>
-      <text x="${x.toFixed(1)}" y="${(y + 8).toFixed(1)}" text-anchor="middle"
-        font-size="21" font-weight="900" fill="#fff8e6">${e.hanzi}</text>
+      <text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="middle"
+        font-size="19" font-weight="900" fill="#fff8e6">${e.hanzi}</text>
+      <text x="${x.toFixed(1)}" y="${(y + 16).toFixed(1)}" text-anchor="middle"
+        font-size="8.5" font-weight="900" letter-spacing=".5" fill="#fff8e6">${e.name}</text>
     </g>`;
   }).join('');
   return `<svg viewBox="0 0 168 168" width="168" height="168">
     <defs><marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10Z" fill="#ffd98a"/></marker></defs>
     ${arrows}${nodes}
-    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" font-weight="900" fill="#ffd98a">克</text>
+    <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffd98a">beats →</text>
   </svg>`;
 }
 

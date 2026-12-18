@@ -1,4 +1,7 @@
-# 猫掌柜的夜市牌局 · Cat Keeper's Night Market Duel
+# Cat Keeper's Night Market Duel · 猫掌柜的夜市牌局
+
+A five-element talisman card game: out-read the Cat Keeper's aura, counter its
+element, chain win streaks, and collect 30 spirit stones before your hearts run out.
 
 [![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
 [![rank](https://make.fun/badge/best-card-game-20261218-0000/shisenrui-cpu/cat-keeper-night-market-duel/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
@@ -10,14 +13,14 @@ its card as a coloured aura — you pick one of your five talisman cards to duel
 
 ## How to play
 
-- **Five elements counter in a ring:** 金 Metal beats 木 Wood, 木 beats 土 Earth,
-  土 beats 水 Water, 水 beats 火 Fire, 火 beats 金. Same element: higher value (1–5) wins.
+- **Five elements counter in a ring:** Metal beats Wood, Wood beats Earth,
+  Earth beats Water, Water beats Fire, Fire beats Metal. Same element: higher value (1–5) wins.
 - **Win a trick** to earn spirit stones: base 3, +1 for a counter win, streak
-  bonus up to +3, and +2 for a 连环 chain (winning again with the same element).
+  bonus up to +3, and +2 for a chain (winning again with the same element).
 - **Lose a trick** and you lose one of 3 hearts. Reach **30 spirit stones**
   within 12 rounds — or finish the night with 20+ — to win.
-- **Special talismans:** 百变符 Wild becomes whatever element beats the cat;
-  偷天符 Peek reveals the cat's exact card without spending your play.
+- **Special talismans:** Wild becomes whatever element beats the cat;
+  Peek reveals the cat's exact card without spending your play.
 - One **swap** per game redraws a card. Mouse: click a card. Keyboard: 1–5 play,
   ←/→ select, Enter confirm, R restart.
 

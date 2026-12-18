@@ -20,14 +20,14 @@ export function counterOf(key) {
   return ELEMENT_KEYS.find((k) => ELEMENTS[k].beats === key);
 }
 
-// Special talismans: 百变符 becomes whatever beats the cat; 偷天符 peeks at the cat's card.
+// Special talismans: the Wild becomes whatever beats the cat; Peek reveals its card.
 export const SPECIALS = {
-  wild: { key: 'wild', hanzi: '变', name: 'WILD', pip: '✦', title: '百变符',
+  wild: { key: 'wild', hanzi: '变', name: 'WILD', pip: '✦', title: 'WILD TALISMAN',
           main: '#8a4de8', soft: '#d3a5ff', edge: '#ffd98a', aura: 'rgba(190,130,255,.95)',
-          note: '化作克制牌' },
-  peek: { key: 'peek', hanzi: '窥', name: 'PEEK', pip: '◎', title: '偷天符',
+          note: 'becomes the counter' },
+  peek: { key: 'peek', hanzi: '窥', name: 'PEEK', pip: '◎', title: 'PEEK TALISMAN',
           main: '#4d7de8', soft: '#a5c4ff', edge: '#ffd98a', aura: 'rgba(130,170,255,.95)',
-          note: '偷看猫的牌' },
+          note: "reveal the cat's card" },
 };
 
 let nextId = 1;

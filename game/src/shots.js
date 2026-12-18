@@ -21,8 +21,8 @@ export function tableShotState(state) {
   state.catHand = [makeCard('fire', 2), makeCard('water', 5), makeCard('metal', 1),
     makeCard('earth', 3), makeCard('wood', 2)];
   state.selected = 0;
-  state.bubble = '我的气息是木行，猜猜几点？';
-  state.message = '木行气息——金克木！选克制牌对决';
+  state.bubble = 'My aura is Wood — guess the value?';
+  state.message = 'Wood aura — Metal beats Wood! Play the counter';
   return state;
 }
 
@@ -37,9 +37,9 @@ export function winShotState(state) {
   state.result = { outcome: 'win', byCounter: true };
   state.playedCard = makeCard('metal', 3);
   state.revealed = true;
-  state.resultText = '金克木，克制获胜！';
-  state.bubble = '喵…今晚算你厉害，灵石拿去！';
-  state.message = '集满灵石，夜市收摊！';
+  state.resultText = 'Metal beats Wood — counter win!';
+  state.bubble = 'Meow… you win tonight. Take the stones!';
+  state.message = '30 spirit stones collected — you win the night!';
   return state;
 }
 
@@ -56,8 +56,8 @@ export function lossShotState(state) {
   state.playedCard = makeCard('earth', 4);
   state.catCard = makeCard('wood', 4);
   state.revealed = true;
-  state.resultText = '木克土，被猫掌柜克制了…';
-  state.bubble = '喵哈哈，夜市还是我的天下！';
-  state.message = '三颗心都没了…';
+  state.resultText = 'Wood beats Earth — the Cat Keeper counters you…';
+  state.bubble = 'Meow-haha, the night market is still mine!';
+  state.message = 'Out of hearts — the night is over…';
   return state;
 }

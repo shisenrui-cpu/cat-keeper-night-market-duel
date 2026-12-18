@@ -23,20 +23,24 @@ export function chooseCatCard(state, rng) {
 }
 
 export const CAT_LINES = {
-  start: ['喵~ 今晚的灵石，归我啦！', '夜市开摊！敢和我对牌吗？', '我的气息都露给你了，别输哦~'],
-  aura: ['我的气息是{el}行，猜猜几点？', '{el}行的气息…你有克制牌吗？', '喵，{el}行牌已备好！'],
-  catWin: ['喵哈哈，灵石拿来！', '尾巴都摇起来了~', '这一手，我算准了！'],
-  playerWin: ['喵呜…被你克制了！', '哼，下一张没这么好运！', '我的灵石…心疼喵！'],
-  draw: ['平局？算你走运喵。', '一样大…再来！'],
-  streak: ['连赢？我要认真了喵！', '别得意，气息会骗人的~'],
-  peek: ['喂！不许偷看喵！', '偷天符？狡猾的人类！'],
-  wild: ['百变符？！这不公平喵！', '喵嗷——变来变去的！'],
-  playerWon: ['喵…今晚算你厉害，灵石拿去！', '收摊收摊，明晚再战！'],
-  playerLost: ['喵哈哈，夜市还是我的天下！', '灵石留下，人可以走啦~'],
+  start: ["Meow~ Tonight's spirit stones are mine!",
+          'The night market is open! Dare to duel me?',
+          "I've shown you my aura — don't lose now~"],
+  aura: ['My aura is {el} — guess the value?',
+         '{el} aura… do you hold the counter?',
+         'Meow, my {el} card is ready!'],
+  catWin: ['Meow-haha, hand over a heart!', 'My tail is wagging~', 'I read that play perfectly!'],
+  playerWin: ['Meow… you countered me!', "Hmph, the next card won't be so kind!", 'My spirit stones… it hurts, meow!'],
+  draw: ['A draw? Lucky human.', 'Dead even… again!'],
+  streak: ["A win streak? Now I'm serious, meow!", "Don't gloat — auras can lie~"],
+  peek: ['Hey! No peeking, meow!', 'A Peek talisman? Sneaky human!'],
+  wild: ['A Wild talisman?! That is so unfair, meow!', 'Meowww — stop shape-shifting!'],
+  playerWon: ['Meow… you win tonight. Take the stones!', 'Closing time! Rematch tomorrow night!'],
+  playerLost: ['Meow-haha, the night market is still mine!', 'Leave the stones, human — you may go~'],
 };
 
-export function catLine(kind, rng, elementHanzi = '') {
+export function catLine(kind, rng, elementName = '') {
   const lines = CAT_LINES[kind] || CAT_LINES.start;
   const line = lines[Math.floor(rng() * lines.length)];
-  return line.replace('{el}', elementHanzi);
+  return line.replace('{el}', elementName);
 }

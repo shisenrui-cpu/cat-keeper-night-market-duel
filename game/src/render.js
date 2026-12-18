@@ -16,15 +16,15 @@ export function mountScenery() {
 export function cardHtml(card, extraClass = '', keyHint = null) {
   const face = cardFace(card);
   const beatsLine = card.special
-    ? `<div class="beats">${face.title} · ${face.note}</div>`
-    : `<div class="beats">克 <b>${ELEMENTS[face.beats].hanzi} ${ELEMENTS[face.beats].name}</b></div>`;
+    ? `<div class="beats">${face.note}</div>`
+    : `<div class="beats">beats <b>${ELEMENTS[face.beats].name}</b></div>`;
   const value = card.special === 'peek' ? '✦' : card.value;
   return `<div class="card ${card.special ? 'special' : ''} ${extraClass}"
       style="--main:${face.main};--soft:${face.soft};--edge:${face.edge}">
     <div class="corner"><div class="num">${value}</div><div class="pip">${face.pip}</div></div>
     <div class="corner br"><div class="num">${value}</div></div>
     <div class="glyph">${face.hanzi}</div>
-    <div class="ename">${face.hanzi} · ${face.name}${card.special ? '' : ' ' + card.value}</div>
+    <div class="ename">${face.name}${card.special ? '' : ' ' + card.value}</div>
     ${beatsLine}
     ${keyHint ? `<div class="key-hint">${keyHint}</div>` : ''}
   </div>`;
@@ -44,7 +44,7 @@ export function renderHud(state) {
     i < state.hearts ? '♥' : '<span class="lost">♥</span>').join('');
   $('round-num').textContent = `${Math.min(state.round, MAX_ROUNDS)} / ${MAX_ROUNDS}`;
   $('swap-btn').disabled = state.swapsLeft <= 0 || state.phase !== 'choose';
-  $('swap-btn').textContent = `换牌 SWAP ×${state.swapsLeft}`;
+  $('swap-btn').textContent = `SWAP CARD ×${state.swapsLeft}`;
 }
 
 export function renderCatHand(state) {
@@ -87,8 +87,8 @@ export function renderTrick(state) {
   if (state.phase === 'choose' && state.catCard) {
     const e = ELEMENTS[state.catCard.element];
     hint.innerHTML = state.peeked
-      ? `偷天符窥见：猫掌柜是 <b style="color:${e.soft}">${e.hanzi} ${e.name} ${state.catCard.value} 点</b>`
-      : `猫掌柜气息：<b style="color:${e.soft}">${e.hanzi} ${e.name}</b> 行 · 点数未知（1–5）`;
+      ? `Peeked! The Cat Keeper holds <b style="color:${e.soft}">${e.name} ${state.catCard.value}</b>`
+      : `Cat Keeper's aura: <b style="color:${e.soft}">${e.name}</b> · value hidden (1–5)`;
     hint.style.display = 'block';
     $('cycle-art').innerHTML = cycleWheelSvg(state.catCard.element);
   } else if (state.phase === 'reveal' && state.result) {
@@ -134,18 +134,19 @@ export function showTitle(onStart) {
   const overlay = $('overlay');
   overlay.innerHTML = `<div class="overlay-bg"></div>
   <div class="panel">
-    <div class="big-title">猫掌柜的夜市牌局</div>
-    <div class="en-title">CAT KEEPER'S NIGHT MARKET DUEL</div>
-    <p class="story">夜市开摊，猫掌柜守着一袋灵石。它每回合亮出<b>五行气息</b>，
-      你从 5 张灵符牌里选一张对决——<b>相克定胜负，同行比点数</b>。
-      12 回合内集满 <b>30 灵石</b>，或守住 3 颗心收摊！</p>
+    <div class="big-title">Cat Keeper's<br>Night Market Duel</div>
+    <div class="en-title">猫掌柜的夜市牌局 · FIVE-ELEMENT TALISMAN CARDS</div>
+    <p class="story">The night market opens, and the Cat Keeper guards a bag of spirit stones.
+      Each round it reveals its <b>element aura</b> — pick one of your 5 talisman cards to duel it:
+      <b>the countering element wins; same element, higher value wins.</b>
+      Collect <b>30 spirit stones</b> in 12 rounds, and guard your 3 hearts!</p>
     <div class="rules-row">
-      <div class="rule-chip"><b>金克木·木克土</b><br>土克水·水克火·火克金<br>克制胜 +1 灵石</div>
-      <div class="rule-chip"><b>连胜连击</b><br>连赢加成至 +3<br>同属性连赢「连环」+2</div>
-      <div class="rule-chip"><b>百变符 / 偷天符</b><br>百变符化作克制牌<br>偷天符偷看猫的牌</div>
-      <div class="rule-chip"><b>输一回合</b><br>扣 1 颗心 ❤<br>3 颗心没了就收摊</div>
+      <div class="rule-chip"><b>Metal→Wood→Earth</b><br>Earth→Water→Fire→Metal<br>Counter win: +1 stone</div>
+      <div class="rule-chip"><b>Win streaks</b><br>Streak bonus up to +3<br>Same element again: chain +2</div>
+      <div class="rule-chip"><b>Wild / Peek talismans</b><br>Wild becomes the counter<br>Peek reveals the cat's card</div>
+      <div class="rule-chip"><b>Lose a round</b><br>You lose 1 heart ❤<br>Out of hearts, night over</div>
     </div>
-    <button class="big-btn" id="start-btn">开 摊 对 局 · PLAY</button>
+    <button class="big-btn" id="start-btn">PLAY</button>
   </div>`;
   overlay.classList.add('show');
   $('start-btn').addEventListener('click', onStart);
@@ -157,18 +158,18 @@ export function showResult(state, won, onRestart) {
   overlay.innerHTML = `<div class="overlay-bg"></div>
   <div class="panel">
     <div class="stamp"><div class="grade">${grade}</div><div class="grade-label">${label}</div></div>
-    <div class="big-title">${won ? '灵石满袋！' : '收摊啦…'}</div>
+    <div class="big-title">${won ? 'Pockets Full of Stones!' : 'Closing Time…'}</div>
     <div class="en-title">${won ? 'YOU WIN THE NIGHT MARKET' : 'THE CAT KEEPER WINS TONIGHT'}</div>
     <p class="story">${won
-      ? '猫掌柜心疼地把灵石袋推给你：「明晚……明晚再战喵！」'
-      : '猫掌柜得意地摇着尾巴：「灵石留下，明晚再来挑战喵~」'}</p>
+      ? 'The Cat Keeper slides the bag of stones across the counter: "Tomorrow night… rematch, meow!"'
+      : 'The Cat Keeper flicks its tail, smug: "Leave the stones. Come back tomorrow night, meow~"'}</p>
     <div class="stats">
-      <div class="stat-box"><div class="v">${state.stones}</div><div class="k">灵石 STONES / ${TARGET_STONES}</div></div>
-      <div class="stat-box"><div class="v">${state.wins}</div><div class="k">胜回合 TRICKS WON</div></div>
-      <div class="stat-box"><div class="v">×${state.bestStreak}</div><div class="k">最高连击 BEST STREAK</div></div>
-      <div class="stat-box"><div class="v">${'♥'.repeat(state.hearts) || '—'}</div><div class="k">剩余命 HEARTS LEFT</div></div>
+      <div class="stat-box"><div class="v">${state.stones}</div><div class="k">SPIRIT STONES / ${TARGET_STONES}</div></div>
+      <div class="stat-box"><div class="v">${state.wins}</div><div class="k">TRICKS WON</div></div>
+      <div class="stat-box"><div class="v">×${state.bestStreak}</div><div class="k">BEST STREAK</div></div>
+      <div class="stat-box"><div class="v">${'♥'.repeat(state.hearts) || '—'}</div><div class="k">HEARTS LEFT</div></div>
     </div>
-    <button class="big-btn" id="again-btn">再 来 一 局 · PLAY AGAIN</button>
+    <button class="big-btn" id="again-btn">PLAY AGAIN</button>
   </div>`;
   overlay.classList.add('show');
   $('again-btn').addEventListener('click', onRestart);
